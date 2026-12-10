@@ -36,8 +36,9 @@ import {PoolConfigurable} from "../base/PoolConfigurable.sol";
  * from `cliff` to `cliff + duration`. Claims are paid as real tokens.
  *
  * Attribution needs no signature. `hookData` may name who the vested tokens belong to, and naming somebody else
- * gives them your tokens, which is the only thing a forged attribution achieves. A buy that names nobody vests to
- * the router it came through, which lets a launchpad run the vesting for its users.
+ * gives them your tokens and restarts the clock on everything they already hold here, because a grant has one
+ * schedule that runs from its latest buy (see the limitation below). A buy that names nobody vests to the router it
+ * came through, which lets a launchpad run the vesting for its users.
  *
  * Exact-output buys are refused while vesting is live, and that is a security property rather than a limitation.
  * Uniswap v4 lets a hook adjust only the swap's unspecified currency, which on an exact-output buy is the input, not
@@ -52,7 +53,11 @@ import {PoolConfigurable} from "../base/PoolConfigurable.sol";
  * @custom:limitation It binds one pool. The same token bought anywhere else is not vested, so this shapes a launch
  * rather than enforcing a lockup, and a project that needs the second should vest in the token. The schedule also
  * cannot be cancelled or clawed back by anybody, including the project, which is deliberate but means a buyer who
- * loses their key loses the unvested remainder.
+ * loses their key loses the unvested remainder. A grant has one schedule, so every buy restarts the clock on all of it,
+ * tokens that had already unlocked included, and since a buy can name any account, anybody can restart another
+ * account's schedule by buying a sliver and naming them. A claim opens its own `PoolManager` unlock to pay out, so it
+ * cannot be made from inside one. Anyone can replace a pool's terms until the pool is initialized, so configure and
+ * initialize in one transaction.
  * @custom:chains base,arbitrum,unichain,robinhood,ethereum,optimism,polygon,bnb
  */
 contract VestedBuyHook is BaseHook, ForgeMetadata, ForgePayout, PoolConfigurable {
@@ -223,7 +228,8 @@ contract VestedBuyHook is BaseHook, ForgeMetadata, ForgePayout, PoolConfigurable
         // Casting to 'uint128' is safe because `withheld` is a share of an output that arrived as an int128.
         // forge-lint: disable-next-line(unsafe-typecast)
         grant.total += uint128(withheld);
-        // The schedule restarts from the latest buy, so topping up does not backdate the new tokens.
+        // The whole grant's schedule restarts from the latest buy, so topping up does not backdate the new tokens.
+        // That also relocks tokens that had unlocked, which a buy naming somebody else does to them.
         // forge-lint: disable-next-line(block-timestamp)
         grant.startedAt = uint64(block.timestamp);
 
