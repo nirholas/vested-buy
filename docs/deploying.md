@@ -12,6 +12,8 @@ This hook needs `0x1044` in those bits, from claiming:
 
 ## Running it
 
+The hook's constructor takes only the `PoolManager`, which the script finds from the chain id, so the only thing it needs from you is `PRIVATE_KEY`. A pool's terms are not part of the deployment: they are set per pool with `configure`, before that pool is initialized (see the README).
+
 ```bash
 export PRIVATE_KEY=0x...
 export RPC_URL=https://mainnet.base.org

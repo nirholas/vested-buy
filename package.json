@@ -2,7 +2,7 @@
   "name": "vested-buy",
   "version": "1.0.0",
   "private": true,
-  "description": "Vests what a buyer receives, at the pool, so a launch can sell without handing every buyer a same-block exit.",
+  "description": "VestedBuy is a Uniswap v4 hook that vests part of what a buyer receives from a pool: the buyer keeps a set share at once and the rest unlocks linearly after a cliff, claimable as real tokens. The token stays a plain ERC-20. No owner. Unaudited.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -12,15 +12,15 @@
   "keywords": [
     "uniswap",
     "uniswap-v4",
+    "uniswap-v4-hooks",
     "uniswap-hooks",
-    "defi",
+    "token-vesting",
+    "vesting",
+    "token-launch",
     "amm",
     "solidity",
-    "launch",
-    "vesting",
-    "anti-flip",
-    "time",
-    "no-admin"
+    "foundry",
+    "defi"
   ],
   "scripts": {
     "build": "node web/build.mjs",

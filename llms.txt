@@ -1,12 +1,13 @@
 # vested-buy
 
-> Vests what a buyer receives, at the pool, so a launch can sell without handing every buyer a same-block exit.
+> VestedBuy is a Uniswap v4 hook that vests part of what a buyer receives from a pool: the buyer keeps a set share at once and the rest unlocks linearly after a cliff, claimable as real tokens. The token stays a plain ERC-20. No owner. Unaudited.
 
 vested-buy is an open-source repository by nirholas, part of the three.ws ecosystem.
 
 ## Docs
 
 - [README](https://github.com/nirholas/vested-buy/blob/HEAD/README.md): install, usage and reference
+- [FAQ](https://github.com/nirholas/vested-buy/blob/HEAD/README.md#faq)
 - [How it works](https://github.com/nirholas/vested-buy/blob/HEAD/README.md#how-it-works)
 - [Prior art](https://github.com/nirholas/vested-buy/blob/HEAD/README.md#prior-art)
 - [Where it does not help](https://github.com/nirholas/vested-buy/blob/HEAD/README.md#where-it-does-not-help)
